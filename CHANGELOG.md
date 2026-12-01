@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-30
+
 ### Added
 - Paste images straight into the Media Library: on the grid, the Add Media File screen and the media popup. The same filename, text, folder, conversion and review dialog settings apply. On by default, with a "Media Library" checkbox under Settings > Paste to Media.
 

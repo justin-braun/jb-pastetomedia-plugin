@@ -7,13 +7,14 @@ Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Paste images from your clipboard straight into posts and pages, with automatic filenames, alt text, captions and upload folders.
+Paste clipboard images into posts, pages and the Media Library, with automatic filenames, alt text, captions and folders.
 
 == Description ==
 
 Copy a screenshot or an image and paste it into a post or page. JB Paste to Media uploads it to the Media Library and inserts it at the cursor.
 
 * Works in the block editor and in the Classic editor / Classic block.
+* Paste into the Media Library, the Add Media File screen or the media popup to save an image without putting it in a post.
 * Filename, alt text, title, caption and description templates with tokens such as `{post_slug}`, `{post_title}`, `{date}`, `{time}`, `{user}` and `{rand}`.
 * Saves pasted images to a subfolder of `wp-content/uploads`, for example `pasted/{year}/{month}`.
 * By default, a dialog lets you review the name and text before each upload. You can switch it off to upload straight away using the templates.
@@ -40,6 +41,10 @@ No. Only images pasted from the clipboard are affected.
 WordPress handles it as usual. The plugin only takes over when the clipboard holds just an image.
 
 == Changelog ==
+
+= Unreleased =
+* Added: Paste images straight into the Media Library, the Add Media File screen and the media popup.
+* Fixed: The review dialog no longer shows a stray dash in the filename when there is no post title.
 
 = 0.2.0 =
 * Added: Automatic updates from GitHub Releases.

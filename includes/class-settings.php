@@ -40,6 +40,7 @@ class JBPTM_Settings {
 		return array(
 			'enable_block'   => 1,
 			'enable_classic' => 1,
+			'enable_media'   => 1,
 			'mode'           => 'prompt',
 			'image'          => array(
 				'filename'      => '{post_slug}-{date}-{time}',
@@ -150,6 +151,7 @@ class JBPTM_Settings {
 		$fields = array(
 			array( 'enable_block', __( 'Block editor', 'jb-paste-to-media' ), 'checkbox', 'general', __( 'Handle pasted images in the block editor', 'jb-paste-to-media' ) ),
 			array( 'enable_classic', __( 'Classic editor', 'jb-paste-to-media' ), 'checkbox', 'general', __( 'Handle pasted images in the Classic editor and Classic block', 'jb-paste-to-media' ) ),
+			array( 'enable_media', __( 'Media Library', 'jb-paste-to-media' ), 'checkbox', 'general', __( 'Upload pasted images in the Media Library, Add Media File screen and media popup', 'jb-paste-to-media' ) ),
 			array(
 				'mode',
 				__( 'When pasting', 'jb-paste-to-media' ),
@@ -253,6 +255,7 @@ class JBPTM_Settings {
 		return array(
 			'enable_block'   => empty( $input['enable_block'] ) ? 0 : 1,
 			'enable_classic' => empty( $input['enable_classic'] ) ? 0 : 1,
+			'enable_media'   => empty( $input['enable_media'] ) ? 0 : 1,
 			'mode'           => $pick( isset( $input['mode'] ) ? $input['mode'] : '', array( 'silent', 'prompt' ), $d['mode'] ),
 			'image'          => array(
 				'filename'      => $text( 'filename' ),
@@ -337,7 +340,7 @@ class JBPTM_Settings {
 		?>
 		<div class="wrap">
 			<h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
-			<p><?php esc_html_e( 'Paste an image from the clipboard into a post or page and it is uploaded to the Media Library and inserted at the cursor.', 'jb-paste-to-media' ); ?></p>
+			<p><?php esc_html_e( 'Paste an image from the clipboard into a post or page and it is uploaded to the Media Library and inserted at the cursor. You can also paste straight into the Media Library.', 'jb-paste-to-media' ); ?></p>
 			<form action="options.php" method="post">
 				<?php
 				settings_fields( self::PAGE );

@@ -19,6 +19,10 @@ class JBPTM_Assets {
 		add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'block_editor' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'classic_editor' ) );
 		add_filter( 'mce_external_plugins', array( __CLASS__, 'mce_plugin' ) );
+		add_action( 'wp_enqueue_media', array( __CLASS__, 'media_popup' ) );
+		// After other plugins, so a wp_enqueue_media() call on this screen wins.
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'media_new' ), 20 );
+		add_action( 'post-plupload-upload-ui', array( __CLASS__, 'paste_hint' ) );
 	}
 
 	/**
@@ -57,7 +61,7 @@ class JBPTM_Assets {
 	/**
 	 * May the current user use the plugin in this editor?
 	 *
-	 * @param string $editor 'block' or 'classic'.
+	 * @param string $editor 'block', 'classic' or 'media'.
 	 * @return bool
 	 */
 	private static function enabled( $editor ) {
@@ -87,6 +91,46 @@ class JBPTM_Assets {
 			return;
 		}
 		self::enqueue_common();
+	}
+
+	/**
+	 * Media Library grid and the "Add media" popup, wherever WordPress loads them.
+	 */
+	public static function media_popup() {
+		self::enqueue_media_library( array( 'media-views' ) );
+	}
+
+	/**
+	 * The Add Media File screen.
+	 *
+	 * @param string $hook Admin page hook.
+	 */
+	public static function media_new( $hook ) {
+		if ( 'media-new.php' === $hook ) {
+			self::enqueue_media_library();
+		}
+	}
+
+	/**
+	 * Load the Media Library integration.
+	 *
+	 * @param array $deps Extra script dependencies.
+	 */
+	private static function enqueue_media_library( $deps = array() ) {
+		if ( ! self::enabled( 'media' ) ) {
+			return;
+		}
+		self::enqueue_common();
+		wp_enqueue_script( 'jbptm-media-library', JBPTM_URL . 'assets/js/media-library.js', array_merge( array( 'jbptm-common' ), $deps ), JBPTM_VERSION, true );
+	}
+
+	/**
+	 * Tell people they can paste, below the drop area.
+	 */
+	public static function paste_hint() {
+		if ( wp_script_is( 'jbptm-media-library', 'enqueued' ) ) {
+			printf( '<p class="jbptm-hint">%s</p>', esc_html__( 'You can also paste an image from your clipboard (Ctrl+V, or ⌘V on a Mac).', 'jb-paste-to-media' ) );
+		}
 	}
 
 	/**

@@ -272,7 +272,8 @@
 		return convert( file ).then( function ( blob ) {
 			var ext = EXT[ blob.type ] || ( file.name.split( '.' ).pop() || 'png' );
 			var values = {
-				filename: render( s.filename, ctx ),
+				// Empty tokens (no post yet) must not leave stray separators.
+				filename: render( s.filename, ctx ).replace( /^[-_\s]+|[-_\s]+$/g, '' ),
 				alt: render( s.alt, ctx ),
 				title: render( s.title, ctx ),
 				caption: render( s.caption, ctx ),
